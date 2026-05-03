@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.CancelorderDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.CancelorderEntity" id="cancelorderMap">
+        <result property="carpoolingnumber" column="carpoolingnumber"/>
+        <result property="departureplace" column="departureplace"/>
+        <result property="destination" column="destination"/>
+        <result property="departuretime" column="departuretime"/>
+        <result property="groupingprice" column="groupingprice"/>
+        <result property="vehiclemodel" column="vehiclemodel"/>
+        <result property="licenseplatenumber" column="licenseplatenumber"/>
+        <result property="vehiclephoto" column="vehiclephoto"/>
+        <result property="driveraccountnumber" column="driveraccountnumber"/>
+        <result property="driverslastname" column="driverslastname"/>
+        <result property="contactnumber" column="contactnumber"/>
+        <result property="studentnumber" column="studentnumber"/>
+        <result property="studentname" column="studentname"/>
+        <result property="mobilenumber" column="mobilenumber"/>
+        <result property="cancellationtime" column="cancellationtime"/>
+        <result property="cancellationdescription" column="cancellationdescription"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.CancelorderVO" >
+		SELECT * FROM cancelorder  cancelorder         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.CancelorderVO" >
+		SELECT  cancelorder.* FROM cancelorder  cancelorder
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.CancelorderView" >
+
+		SELECT  cancelorder.* FROM cancelorder  cancelorder 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.CancelorderView" >
+		SELECT * FROM cancelorder  cancelorder <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+	
+</mapper>

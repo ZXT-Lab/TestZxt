@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.OrderevaluationDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.OrderevaluationEntity" id="orderevaluationMap">
+        <result property="carpoolingnumber" column="carpoolingnumber"/>
+        <result property="destination" column="destination"/>
+        <result property="vehiclemodel" column="vehiclemodel"/>
+        <result property="licenseplatenumber" column="licenseplatenumber"/>
+        <result property="vehiclephoto" column="vehiclephoto"/>
+        <result property="driveraccountnumber" column="driveraccountnumber"/>
+        <result property="driverslastname" column="driverslastname"/>
+        <result property="studentnumber" column="studentnumber"/>
+        <result property="studentname" column="studentname"/>
+        <result property="interiorenvironment" column="interiorenvironment"/>
+        <result property="rideexperience" column="rideexperience"/>
+        <result property="whetherontime" column="whetherontime"/>
+        <result property="overallscore" column="overallscore"/>
+        <result property="evaluation" column="evaluation"/>
+        <result property="evaluationtime" column="evaluationtime"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.OrderevaluationVO" >
+		SELECT * FROM orderevaluation  orderevaluation         
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.OrderevaluationVO" >
+		SELECT  orderevaluation.* FROM orderevaluation  orderevaluation
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.OrderevaluationView" >
+
+		SELECT  orderevaluation.* FROM orderevaluation  orderevaluation 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.OrderevaluationView" >
+		SELECT * FROM orderevaluation  orderevaluation <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+
+	
+</mapper>
